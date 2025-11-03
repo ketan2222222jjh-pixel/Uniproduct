@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 100% 6%;
+    --foreground: 180 100% 90%;
+
+    --card: 213 50% 12%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 213 50% 12%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 189 94% 43%;
+    --primary-foreground: 210 100% 6%;
+
+    --secondary: 213 40% 20%;
+    --secondary-foreground: 180 100% 90%;
+
+    --muted: 213 30% 25%;
+    --muted-foreground: 180 20% 60%;
+
+    --accent: 36 100% 50%;
+    --accent-foreground: 210 100% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 40% 18%;
+    --input: 213 40% 18%;
+    --ring: 189 94% 43%;
+
+    --radius: 0.75rem;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-card: 0 4px 20px -2px hsl(210 100% 6% / 0.5);
+    --shadow-elevated: 0 8px 30px -4px hsl(210 100% 6% / 0.6);
+    --shadow-glow: 0 0 40px hsl(189 94% 43% / 0.15);
+    
+    --gradient-primary: linear-gradient(135deg, hsl(189 94% 43%), hsl(189 94% 53%));
+    --gradient-card: linear-gradient(145deg, hsl(213 50% 12%), hsl(213 50% 14%));
+    --gradient-accent: linear-gradient(135deg, hsl(36 100% 50%), hsl(36 100% 60%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+  
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
